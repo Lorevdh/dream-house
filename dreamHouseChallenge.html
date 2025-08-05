@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lore's Dream House</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #d0e6d6;
+      color: #2e402e;
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      color: #2f7630;
+      text-align: center;
+    }
+
+    header {
+      position: relative;
+      background-image: url('https://s3.amazonaws.com/shecodesio-production/uploads/files/000/170/509/original/house.png?1752514131');
+      background-size: cover;
+      background-position: center;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 1;
+    }
+
+    header h1,
+    header p,
+    .button {
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .button {
+      margin-top: 20px;
+      background-color: #6abf69;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .button:hover {
+      background-color: #519451;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      padding: 0 40px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-track img {
+      width: 300px;
+      border-radius: 12px;
+      border: 4px solid #6abf69;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+    }
+
+    .carousel-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #6abf69;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .carousel-button:hover {
+      background-color: #58a65b;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    #prev { left: 5px; }
+    #next { right: 5px; }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(to right, #d1ebcf, #92ce9b);
+    }
+
+    footer a {
+      background-color: #2f7630;
+      color: white;
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Lore's Dream House</h1>
+    <p>A sanctuary where nature meets elegance 🌿</p>
+    <button class="button" onclick="document.getElementById('features').scrollIntoView()">Explore the House</button>
+  </header>
+
+  <section id="features">
+    <h2 class="section-title">🏡 Dream Features</h2>
+    <div class="features-grid">
+      <div class="card">🌳 Elevated Garden Terrace with Vertical Greenery</div>
+      <div class="card">🧘‍♀️ Yoga Deck Overlooking Misty Hills</div>
+      <div class="card">🎨 Indoor-Outdoor Art Studio with Retractable Walls</div>
+      <div class="card">🍵 Green Marble Kitchen with Herb Wall</div>
+      <div class="card">🛁 Skylight Bathroom with Jungle Shower</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">🖼️ Gallery</h2>
+    <p style="text-align:center; font-style: italic; margin-bottom: 30px;">
+      “Every corner tells a story in the language of light and leaves.”
+    </p>
+
+    <div class="carousel-wrapper">
+      <button id="prev" class="carousel-button">❮</button>
+      <div id="carousel" class="carousel-track">
+        <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/170/504/original/gardenpath.png?1752513006g" alt="Garden path" />
+        <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/170/506/original/kitchen.png?1752513326" alt="Kitchen" />
+        <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/170/507/original/bathroom.png?1752513435" alt="Bathroom" />
+        <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/170/511/original/Yoga_Deck_.png?1752515668" alt="Yoga deck" />
+        <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/170/512/original/Indoor-Outdoor_Art_Studio.png?1752515877" alt="Art studio" />
+      </div>
+      <button id="next" class="carousel-button">❯</button>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">🌺 Why This House Is a Dream</h2>
+    <div class="card">
+      <p>
+        This home reflects the perfect balance between luxurious design and nature’s serenity. Whether you’re sipping tea among hanging gardens or painting with sunlight pouring in, every corner is tailored for tranquility, creativity, and connection.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Inspired to build your own paradise?</p>
+    <a href="#">Let's Make It Happen</a>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(card => observer.observe(card));
+
+    const carousel = document.getElementById("carousel");
+    document.getElementById("next").onclick = () => carousel.scrollBy({ left: 320, behavior: 'smooth' });
+    document.getElementById("prev").onclick = () => carousel.scrollBy({ left: -320, behavior: 'smooth' });
+  </script>
+
+</body>
+</html>
